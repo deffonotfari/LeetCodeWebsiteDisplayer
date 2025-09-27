@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo-container">
+            <img src="../assets/logo.png" alt="Logo" class="logo-img">
+        </div>
+        <nav class="nav-links">
+            <a href="../homepage.html">HOME</a>
+            <a href="../list.html">LIST</a>
+            <a href="../statistics.html" class="active">STATISTICS</a>
+            <a href="#">CONTACT US</a>
+        </nav>
+    </header>
+
+    <main class="container problem-container">
+        <div class="problem-header">
+            <h1 class="problem-title">2620. Counter</h1>
+            <span class="tag level-tag easy">Easy</span>
+        </div>
+        <span class="completed-date">Completed: May 20, 2025</span>
+        
+        <div class="description-box">
+            <p>Given an integer n, return a counter function. This counter function initially returns n and then returns 1 more than the previous value every subsequent time it is called (n, n + 1, n + 2, etc).</p>
+            
+            <h3>Constraints:</h3>
+            <ul>
+                <li>-1000 <= n <= 1000</li>
+                <li>0 <= calls.length <= 1000</li>
+                <li>calls[i] === "call"</li>
+            </ul>
+        </div>
+        
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-button active" data-tab="javascript">JavaScript</button>
+                <button class="tab-button" data-tab="typescript">TypeScript</button>
+            </div>
+            
+            <div class="tab-content active" id="javascript">
+                <pre><code class="language-javascript">/**
+ * @param {number} n
+ * @return {Function} counter
+ */
+var createCounter = function(n) {
+    return function() {
+        let counter = n;
+        n++;
+        return counter;
+    };
+};</code></pre>
+            </div>
+            
+            <div class="tab-content" id="typescript">
+                <pre><code class="language-typescript">function createCounter(n: number): () => number {
+    return function() {
+        let counter = n;
+        n++;
+        return counter;
+    }
+}</code></pre>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Longest Substring Without Repeating Characters</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo-container">
+            <img src="../assets/logo.png" alt="Logo" class="logo-img">
+        </div>
+        <nav class="nav-links">
+            <a href="../homepage.html">HOME</a>
+            <a href="../list.html">LIST</a>
+            <a href="../statistics.html" class="active">STATISTICS</a>
+            <a href="#">CONTACT US</a>
+        </nav>
+    </header>
+
+
+    <main class="container problem-container">
+        <div class="problem-header">
+            <h1 class="problem-title">3. Longest Substring Without Repeating Characters</h1>
+            <span class="tag level-tag medium">Medium</span>
+        </div>
+        <span class="completed-date">Completed: June 9, 2025</span>
+        
+        <div class="tags-container" style="margin-bottom: 20px;">
+            <span class="tag topic-tag">Hash Table</span>
+            <span class="tag topic-tag">String</span>
+            <span class="tag topic-tag">Sliding Window</span>
+        </div>
+        
+        <div class="description-box">
+            <p>Given a string s, find the length of the longest substring without duplicate characters.</p>
+            
+            <h3>Constraints:</h3>
+            <ul>
+                <li>0 <= s.length <= 5 * 10<sup>4</sup></li>
+                <li>s consists of English letters, digits, symbols and spaces</li>
+            </ul>
+        </div>
+        
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-button active" data-tab="java">Java</button>
+                <button class="tab-button" data-tab="python">Python</button>
+                <button class="tab-button" data-tab="cpp">C++</button>
+            </div>
+            
+            <div class="tab-content active" id="java">
+                <pre><code class="language-java">class Solution {
+    public int lengthOfLongestSubstring(String s) {
+        int ans = 0;
+        int[] count = new int[128];
+
+        for (int left = 0, right = 0; right < s.length(); ++right) {
+            ++count[s.charAt(right)];
+            
+            while (count[s.charAt(right)] > 1) {
+                --count[s.charAt(left++)];
+            }
+
+            ans = Math.max(ans, right - left + 1);
+        }
+
+        return ans;
+    }
+}</code></pre>
+            </div>
+            
+            <div class="tab-content" id="python">
+                <pre><code class="language-python">import collections
+
+class Solution(object):
+    def lengthOfLongestSubstring(self, s):
+        ans = 0
+        count = collections.Counter()
+        left = 0
+
+        for right, c in enumerate(s):
+            count[c] += 1
+            while count[c] > 1:
+                count[s[left]] -= 1
+                left += 1
+            ans = max(ans, right - left + 1)
+
+        return ans</code></pre>
+            </div>
+            
+            <div class="tab-content" id="cpp">
+                <pre><code class="language-cpp">class Solution {
+public:
+    int lengthOfLongestSubstring(string s) {
+        int ans = 0;
+        vector<int> count(128);
+
+        for (int left = 0, right = 0; right < s.length(); ++right) {
+            ++count[s[right]];
+            while (count[s[right]] > 1) {
+                --count[s[left++]];
+            }
+            
+            ans = max(ans, right - left + 1);
+        }
+
+        return ans;
+    }
+};</code></pre>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

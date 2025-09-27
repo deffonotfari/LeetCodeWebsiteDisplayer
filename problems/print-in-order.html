@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Print in Order</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo-container">
+            <img src="../assets/logo.png" alt="Logo" class="logo-img">
+        </div>
+        <nav class="nav-links">
+            <a href="../homepage.html">HOME</a>
+            <a href="../list.html">LIST</a>
+            <a href="../statistics.html" class="active">STATISTICS</a>
+            <a href="#">CONTACT US</a>
+        </nav>
+    </header>
+
+
+    <main class="container problem-container">
+        <div class="problem-header">
+            <h1 class="problem-title">1114. Print in Order</h1>
+            <span class="tag level-tag easy">Easy</span>
+        </div>
+        <span class="completed-date">Completed: May 20, 2025</span>
+        
+        <div class="tags-container" style="margin-bottom: 20px;">
+            <span class="tag topic-tag">Concurrency</span>
+        </div>
+        
+        <div class="description-box">
+            <p>We have a class:</p>
+            <pre><code class="language-java">public class Foo {
+  public void first() { print("first"); }
+  public void second() { print("second"); }
+  public void third() { print("third"); }
+}</code></pre>
+            <p>The same instance of Foo will be passed to three different threads. Thread A will call first(), thread B will call second(), and thread C will call third(). Design a mechanism to ensure that second() is executed after first(), and third() is executed after second().</p>
+            
+            <h3>Constraints:</h3>
+            <ul>
+                <li>nums is a permutation of [1, 2, 3]</li>
+            </ul>
+        </div>
+        
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-button active" data-tab="java">Java</button>
+            </div>
+            
+            <div class="tab-content active" id="java">
+                <pre><code class="language-java">class Foo {
+    private AtomicInteger firstDone = new AtomicInteger();
+    private AtomicInteger secondDone = new AtomicInteger();
+
+    public void first(Runnable printFirst) throws InterruptedException {
+        printFirst.run();
+        firstDone.incrementAndGet();
+    }
+
+    public void second(Runnable printSecond) throws InterruptedException {
+        while (firstDone.get() != 1)
+            ;
+        
+        printSecond.run();
+        secondDone.incrementAndGet();
+    }
+
+    public void third(Runnable printThird) throws InterruptedException {
+        while (secondDone.get() != 1)
+            ;
+        printThird.run();
+    }
+}</code></pre>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

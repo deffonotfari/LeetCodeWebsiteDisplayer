@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero Array Transformation III</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo-container">
+            <img src="../assets/logo.png" alt="Logo" class="logo-img">
+        </div>
+        <nav class="nav-links">
+            <a href="../homepage.html">HOME</a>
+            <a href="../list.html">LIST</a>
+            <a href="../statistics.html" class="active">STATISTICS</a>
+            <a href="#">CONTACT US</a>
+        </nav>
+    </header>
+
+    <main class="container problem-container">
+        <div class="problem-header">
+            <h1 class="problem-title">3362. Zero Array Transformation III</h1>
+            <span class="tag level-tag medium">Medium</span>
+        </div>
+        <span class="completed-date">Completed: May 22, 2025</span>
+        
+        <div class="description-box">
+            <p>You are given an integer array <code>nums</code> of length <code>n</code> and a 2D array <code>queries</code> where <code>queries[i] = [li, ri]</code>.</p>
+            <p>Each <code>queries[i]</code> represents the following action on <code>nums</code>:</p>
+            <ul>
+                <li>Decrement the value at each index in the range <code>[li, ri]</code> in <code>nums</code> by <strong>at most</strong> 1</li>
+                <li>The amount by which the value is decremented can be chosen <strong>independently</strong> for each index</li>
+            </ul>
+            <p>A <strong>Zero Array</strong> is an array with all its elements equal to 0.</p>
+            <p>Return the <strong>maximum</strong> number of elements that can be removed from <code>queries</code>, such that <code>nums</code> can still be converted to a <strong>zero array</strong> using the <strong>remaining</strong> queries. If it is not possible to convert <code>nums</code> to a <strong>zero array</strong>, return -1.</p>
+            
+            <h3>Constraints:</h3>
+            <ul>
+                <li><code>1 <= nums.length <= 10<sup>5</sup></code></li>
+                <li><code>0 <= nums[i] <= 10<sup>5</sup></code></li>
+                <li><code>1 <= queries.length <= 10<sup>5</sup></code></li>
+                <li><code>queries[i].length == 2</code></li>
+                <li><code>0 <= li <= ri < nums.length</code></li>
+            </ul>
+        </div>
+        
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-button active" data-tab="java">Java</button>
+            </div>
+            
+            <div class="tab-content active" id="java">
+                <pre><code class="language-java">class Solution {
+    public int maxRemoval(int[] nums, int[][] queries) {
+        int queryIndex = 0;
+        Queue&lt;Integer&gt; available = new PriorityQueue&lt;&gt;(Collections.reverseOrder()); 
+        Queue&lt;Integer&gt; running = new PriorityQueue&lt;&gt;();
+
+        Arrays.sort(queries, Comparator.comparingInt((int[] query) -> query[0]));
+
+        for (int i = 0; i < nums.length; ++i) {
+            while (queryIndex < queries.length && queries[queryIndex][0] <= i) {
+                available.offer(queries[queryIndex++][1]); 
+            }
+            
+            while (!running.isEmpty() && running.peek() < i) {
+                running.poll(); 
+            }
+
+            while (nums[i] > running.size()) {
+                if (available.isEmpty() || available.peek() < i) { 
+                    return -1; 
+                }
+            
+                running.offer(available.poll());
+            }
+        }
+
+        return available.size();
+    }
+}</code></pre>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

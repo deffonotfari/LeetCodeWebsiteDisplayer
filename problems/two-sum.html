@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two Sum</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo-container">
+            <img src="../assets/logo.png" alt="Logo" class="logo-img">
+        </div>
+        <nav class="nav-links">
+            <a href="../homepage.html">HOME</a>
+            <a href="../list.html">LIST</a>
+            <a href="../statistics.html" class="active">STATISTICS</a>
+            <a href="#">CONTACT US</a>
+        </nav>
+    </header>
+
+
+    <main class="container problem-container">
+        <div class="problem-header">
+            <h1 class="problem-title">1. Two Sum</h1>
+            <span class="tag level-tag easy">Easy</span>
+        </div>
+        <span class="completed-date">Completed: Feb 5, 2025</span>
+        
+        <div class="tags-container" style="margin-bottom: 20px;">
+            <span class="tag topic-tag">Array</span>
+            <span class="tag topic-tag">Hash Map</span>
+        </div>
+        
+        <div class="description-box">
+            <p>Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.</p>
+            <p>You may assume that each input would have exactly one solution, and you may not use the same element twice.</p>
+            <p>You can return the answer in any order.</p>
+  
+            
+            <h3>Constraints:</h3>
+            <ul>
+                <li>2 <= nums.length <= 10<sup>4</sup></li>
+                <li>-10<sup>9</sup> <= nums[i] <= 10<sup>9</sup></li>
+                <li>-10<sup>9</sup> <= target <= 10<sup>9</sup></li>
+                <li>Only one valid answer exists.</li>
+            </ul>
+        </div>
+        
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-button active" data-tab="javascript">JavaScript</button>
+                <button class="tab-button" data-tab="java">Java</button>
+            </div>
+            
+            <div class="tab-content" id="javascript">
+                <pre><code class="language-javascript">function twoSum(nums, target) {
+    const map = new Map();
+    for (let i = 0; i < nums.length; i++) {
+        const complement = target - nums[i];
+        if (map.has(complement)) {
+            return [map.get(complement), i];
+        }
+        map.set(nums[i], i);
+    }
+    return [];
+}</code></pre>
+            </div>
+            
+            <div class="tab-content" id="java">
+                <pre><code class="language-java">class Solution {
+    public int[] twoSum(int[] nums, int target) {
+        Map<Integer, Integer> map = new HashMap<>();
+        for (int i = 0; i < nums.length; i++) {
+            int complement = target - nums[i];
+            if (map.containsKey(complement)) {
+                return new int[] { map.get(complement), i };
+            }
+            map.put(nums[i], i);
+        }
+        throw new IllegalArgumentException("No two sum solution");
+    }
+}</code></pre>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

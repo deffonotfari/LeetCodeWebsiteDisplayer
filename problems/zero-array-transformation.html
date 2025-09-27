@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero Array Transformation</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="../index.html" class="logo">LeetCode Solutions</a>
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../list.html">List</a>
+                <a href="../statistics.html" class="active">Statistics</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container problem-container">
+        <div class="problem-header">
+            <h1 class="problem-title">3355. Zero Array Transformation I</h1>
+            <span class="tag level-tag medium">Medium</span>
+        </div>
+        <span class="completed-date">Completed: May 20, 2025</span>
+        
+        <div class="tags-container" style="margin-bottom: 20px;">
+            <span class="tag topic-tag">Array</span>
+            <span class="tag topic-tag">Prefix Sum</span>
+        </div>
+        
+        <div class="description-box">
+            <p>You are given an integer array <code>nums</code> of length <code>n</code> and a 2D array <code>queries</code>, where <code>queries[i] = [li, ri]</code>.</p>
+            <p>For each query:</p>
+            <ul>
+                <li>Select a subset of indices within the range [li, ri] in nums</li>
+                <li>Decrement the values at the selected indices by 1</li>
+            </ul>
+            <p>Return <code>true</code> if it is possible to transform <code>nums</code> into a Zero Array (all elements equal to 0) after processing all queries sequentially, otherwise return <code>false</code>.</p>
+            
+            <h3>Constraints:</h3>
+            <ul>
+                <li>1 <= nums.length <= 10<sup>5</sup></li>
+                <li>0 <= nums[i] <= 10<sup>5</sup></li>
+                <li>1 <= queries.length <= 10<sup>5</sup></li>
+                <li>queries[i].length == 2</li>
+                <li>0 <= li <= ri < nums.length</li>
+            </ul>
+        </div>
+        
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-button active" data-tab="java">Java</button>
+                <button class="tab-button" data-tab="python">Python</button>
+            </div>
+            
+            <div class="tab-content active" id="java">
+                <pre><code class="language-java">class Solution {
+    public boolean isZeroArray(int[] nums, int[][] queries) {
+        int[] line = new int[nums.length + 1];
+        int decr = 0;
+
+        for (int[] query : queries) {
+            final int left = query[0];
+            final int right = query[1];
+
+            ++line[left];
+            --line[right + 1];
+        }
+
+        for (int i = 0; i < nums.length; ++i) {
+            decr += line[i];
+            if (decr < nums[i])
+                return false;
+        }
+
+        return true;
+    }
+}</code></pre>
+            </div>
+            
+            <div class="tab-content" id="python">
+                <pre><code class="language-python">class Solution(object):
+    def isZeroArray(self, nums, queries):
+        line = [0] * (len(nums) + 1)
+        decr = 0
+
+        for left, right in queries:
+            line[left] += 1
+            line[right + 1] -= 1
+
+        for i, num in enumerate(nums):
+            decr += line[i]
+            if (decr < num):
+                return False
+
+        return True</code></pre>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

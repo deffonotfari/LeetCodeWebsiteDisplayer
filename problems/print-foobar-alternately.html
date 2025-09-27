@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Print FooBar Alternately</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo-container">
+            <img src="../assets/logo.png" alt="Logo" class="logo-img">
+        </div>
+        <nav class="nav-links">
+            <a href="../homepage.html">HOME</a>
+            <a href="../list.html">LIST</a>
+            <a href="../statistics.html" class="active">STATISTICS</a>
+            <a href="#">CONTACT US</a>
+        </nav>
+    </header>
+
+    <main class="container problem-container">
+        <div class="problem-header">
+            <h1 class="problem-title">1115. Print FooBar Alternately</h1>
+            <span class="tag level-tag medium">Medium</span>
+        </div>
+        <span class="completed-date">Completed: May 20, 2025</span>
+        
+        <div class="tags-container" style="margin-bottom: 20px;">
+            <span class="tag topic-tag">Concurrency</span>
+        </div>
+        
+        <div class="description-box">
+            <p>Given the following code:</p>
+            <pre><code class="language-java">class FooBar {
+  public void foo() {
+    for (int i = 0; i < n; i++) {
+      print("foo");
+    }
+  }
+
+  public void bar() {
+    for (int i = 0; i < n; i++) {
+      print("bar");
+    }
+  }
+}</code></pre>
+            <p>The same instance of FooBar will be passed to two different threads:</p>
+            <ul>
+                <li>Thread A will call foo()</li>
+                <li>Thread B will call bar()</li>
+            </ul>
+            <p>Modify the program to output "foobar" n times.</p>
+            
+            <h3>Constraints:</h3>
+            <ul>
+                <li>1 <= n <= 1000</li>
+            </ul>
+        </div>
+        
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-button active" data-tab="java">Java</button>
+            </div>
+            
+            <div class="tab-content active" id="java">
+                <pre><code class="language-java">class FooBar {
+    private int n;
+    private Semaphore fooSemaphore = new Semaphore(1);
+    private Semaphore barSemaphore = new Semaphore(0);
+
+    public FooBar(int n) {
+        this.n = n;
+    }
+
+    public void foo(Runnable printFoo) throws InterruptedException {
+        for (int i = 0; i < n; i++) {
+            fooSemaphore.acquire();
+            printFoo.run();
+            barSemaphore.release();
+        }
+    }
+
+    public void bar(Runnable printBar) throws InterruptedException {
+        for (int i = 0; i < n; i++) {
+            barSemaphore.acquire();
+            printBar.run();
+            fooSemaphore.release();
+        }
+    }
+}</code></pre>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

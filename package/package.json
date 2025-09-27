@@ -1,0 +1,16 @@
+{
+    "name": "leetcode-solutions-stats",
+    "version": "1.0.0",
+    "scripts": {
+      "generate-stats": "node js/generate_stats.js",
+      "watch": "nodemon --watch problems --ext html -x \"npm run generate-stats\"",
+      "serve": "http-server -c-1",
+      "dev": "concurrently \"npm run watch\" \"npm run serve\""
+    },
+    "devDependencies": {
+      "concurrently": "^8.2.0",
+      "nodemon": "^2.0.15",
+      "http-server": "^14.1.1"
+    }
+  }
+  

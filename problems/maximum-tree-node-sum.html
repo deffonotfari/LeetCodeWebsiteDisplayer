@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Maximum Tree Node Sum</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo-container">
+            <img src="../assets/logo.png" alt="Logo" class="logo-img">
+        </div>
+        <nav class="nav-links">
+            <a href="../homepage.html">HOME</a>
+            <a href="../list.html">LIST</a>
+            <a href="../statistics.html" class="active">STATISTICS</a>
+            <a href="#">CONTACT US</a>
+        </nav>
+    </header>
+
+
+    <main class="container problem-container">
+        <div class="problem-header">
+            <h1 class="problem-title">3068. Find Maximum Tree Node Sum</h1>
+            <span class="tag level-tag hard">Hard</span>
+        </div>
+        <span class="completed-date">Completed: May 23, 2025</span>
+        
+        <div class="description-box">
+            <p>There exists an undirected tree with n nodes numbered 0 to n - 1. You are given a 0-indexed 2D integer array edges of length n - 1, where edges[i] = [ui, vi] indicates that there is an edge between nodes ui and vi in the tree. You are also given a positive integer k, and a 0-indexed array of non-negative integers nums of length n, where nums[i] represents the value of the node numbered i.</p>
+            <p>Alice wants the sum of values of tree nodes to be maximum, for which Alice can perform the following operation any number of times (including zero) on the tree:</p>
+            <ul>
+                <li>Choose any edge [u, v] connecting the nodes u and v, and update their values as follows:
+                    <ul>
+                        <li>nums[u] = nums[u] XOR k</li>
+                        <li>nums[v] = nums[v] XOR k</li>
+                    </ul>
+                </li>
+            </ul>
+            <p>Return the maximum possible sum of the values Alice can achieve by performing the operation any number of times.</p>
+            
+            <h3>Constraints:</h3>
+            <ul>
+                <li><code>2 <= n == nums.length <= 2 * 10<sup>4</sup></code></li>
+                <li><code>1 <= k <= 10<sup>9</sup></code></li>
+                <li><code>0 <= nums[i] <= 10<sup>9</sup></code></li>
+                <li><code>edges.length == n - 1</code></li>
+                <li><code>edges[i].length == 2</code></li>
+                <li><code>0 <= edges[i][0], edges[i][1] <= n - 1</code></li>
+                <li>The input is generated such that edges represent a valid tree</li>
+            </ul>
+        </div>
+        
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-button active" data-tab="java">Java</button>
+            </div>
+            
+            <div class="tab-content active" id="java">
+                <pre><code class="language-java">class Solution {
+    public long maximumValueSum(int[] A, int k, int[][] edges) {
+        long res = 0;
+        int d = 1 << 30, c = 0;
+        for (int a : A) {
+            int b = a ^ k;
+            res += Math.max(a, b);
+            c ^= a < b ? 1 : 0;
+            d = Math.min(d, Math.abs(a - b));
+        }
+        return res - d * c;
+    }
+}</code></pre>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

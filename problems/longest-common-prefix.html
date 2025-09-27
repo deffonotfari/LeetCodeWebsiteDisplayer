@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Longest Common Prefix</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo-container">
+            <img src="../assets/logo.png" alt="Logo" class="logo-img">
+        </div>
+        <nav class="nav-links">
+            <a href="../homepage.html">HOME</a>
+            <a href="../list.html">LIST</a>
+            <a href="../statistics.html" class="active">STATISTICS</a>
+            <a href="#">CONTACT US</a>
+        </nav>
+    </header>
+
+
+    <main class="container problem-container">
+        <div class="problem-header">
+            <h1 class="problem-title">14. Longest Common Prefix</h1>
+            <span class="tag level-tag easy">Easy</span>
+        </div>
+        <span class="completed-date">Completed: May 10, 2025</span>
+        
+        <div class="tags-container" style="margin-bottom: 20px;">
+            <span class="tag topic-tag">String</span>
+            <span class="tag topic-tag">Trie</span>
+        </div>
+        
+        <div class="description-box">
+            <p>Write a function to find the longest common prefix string amongst an array of strings.</p>
+            <p>If there is no common prefix, return an empty string "".</p>
+            
+            <h3>Constraints:</h3>
+            <ul>
+                <li>1 <= strs.length <= 200</li>
+                <li>0 <= strs[i].length <= 200</li>
+                <li>strs[i] consists of only lowercase English letters if it is non-empty</li>
+            </ul>
+        </div>
+        
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-button active" data-tab="java">Java</button>
+            </div>
+            
+            <div class="tab-content active" id="java">
+                <pre><code class="language-java">class Solution {
+    public String longestCommonPrefix(String[] strs) {
+        String longestCommonPrefix = "";
+        String temp = "";
+        int pointsInWord = 0;
+        boolean check = true;
+        
+        while(true){
+            for (int i = 0; i<strs.length; i++) { 
+                if(pointsInWord >= strs[i].length()) {
+                    check = false;
+                    break;
+                }
+                
+                if(i == 0) { 
+                    temp = Character.toString(strs[0].charAt(pointsInWord));
+                }
+                
+                if(!temp.equals(Character.toString(strs[i].charAt(pointsInWord)))) {
+                    check = false;
+                    break;
+                }
+                
+                if(i==strs.length-1) {
+                    longestCommonPrefix += temp;
+                }
+            }
+            if(!check){
+                break;
+            }
+          
+            pointsInWord++;
+        }
+        return longestCommonPrefix;
+    }
+}</code></pre>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

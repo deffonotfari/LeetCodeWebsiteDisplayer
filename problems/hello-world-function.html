@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World Function</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo-container">
+            <img src="../assets/logo.png" alt="Logo" class="logo-img">
+        </div>
+        <nav class="nav-links">
+            <a href="../homepage.html">HOME</a>
+            <a href="../list.html">LIST</a>
+            <a href="../statistics.html" class="active">STATISTICS</a>
+            <a href="#">CONTACT US</a>
+        </nav>
+    </header>
+
+
+    <main class="container problem-container">
+        <div class="problem-header">
+            <h1 class="problem-title">2667. Hello World Function</h1>
+            <span class="tag level-tag easy">Easy</span>
+        </div>
+        <span class="completed-date">Completed: May 8, 2025</span>
+        
+        <div class="description-box">
+            <p>Write a function <code>createHelloWorld</code>. It should return a new function that always returns "Hello World".</p>
+            
+            <h3>Constraints:</h3>
+            <ul>
+                <li>0 <= args.length <= 10</li>
+            </ul>
+        </div>
+        
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-button active" data-tab="javascript">JavaScript</button>
+                <button class="tab-button" data-tab="typescript">TypeScript</button>
+            </div>
+            
+            <div class="tab-content active" id="javascript">
+                <pre><code class="language-javascript">/**
+ * @return {Function}
+ */
+function createHelloWorld() {
+    return function(...args) {
+        return "Hello World";
+    };
+}</code></pre>
+            </div>
+            
+            <div class="tab-content" id="typescript">
+                <pre><code class="language-typescript">function createHelloWorld() {
+    return function(...args): string {
+        return "Hello World";
+    };
+}</code></pre>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

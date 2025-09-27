@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set Matrix Zeroes</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo-container">
+            <img src="../assets/logo.png" alt="Logo" class="logo-img">
+        </div>
+        <nav class="nav-links">
+            <a href="../homepage.html">HOME</a>
+            <a href="../list.html">LIST</a>
+            <a href="../statistics.html" class="active">STATISTICS</a>
+            <a href="#">CONTACT US</a>
+        </nav>
+    </header>
+
+
+    <main class="container problem-container">
+        <div class="problem-header">
+            <h1 class="problem-title">73. Set Matrix Zeroes</h1>
+            <span class="tag level-tag medium">Medium</span>
+        </div>
+        <span class="completed-date">Completed: May 21, 2025</span>
+        
+        <div class="description-box">
+            <p>Given an <code>m x n</code> integer matrix <code>matrix</code>, if an element is <code>0</code>, set its entire row and column to <code>0</code>'s. You must do it <strong>in place</strong>.</p>
+            
+            <h3>Constraints:</h3>
+            <ul>
+                <li><code>m == matrix.length</code></li>
+                <li><code>n == matrix[0].length</code></li>
+                <li><code>1 <= m, n <= 200</code></li>
+                <li><code>-2<sup>31</sup> <= matrix[i][j] <= 2<sup>31</sup> - 1</code></li>
+            </ul>
+        </div>
+        
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-button active" data-tab="java">Java</button>
+                <button class="tab-button" data-tab="cpp">C++</button>
+                <button class="tab-button" data-tab="javascript">JavaScript</button>
+                <button class="tab-button" data-tab="typescript">TypeScript</button>
+                <button class="tab-button" data-tab="python">Python</button>
+            </div>
+            
+            <!-- Java Solution -->
+            <div class="tab-content active" id="java">
+                <pre><code class="language-java">class Solution {
+    public void setZeroes(int[][] matrix) {
+        int rowCount = matrix.length;
+        int colCount = matrix[0].length;
+        boolean rowFlag = false;
+        boolean colFlag = false;
+
+        // Check if the first row has any zeros
+        for (int col = 0; col < colCount; ++col) {
+            if (matrix[0][col] == 0) {
+                rowFlag = true;
+                break;
+            }
+        }
+
+        // Check if the first column has any zeros
+        for (int row = 0; row < rowCount; ++row) {
+            if (matrix[row][0] == 0) {
+                colFlag = true;
+                break;
+            }
+        }
+
+        for (int row = 1; row < rowCount; ++row) {
+            for (int col = 1; col < colCount; ++col) {
+                if (matrix[row][col] == 0) {
+                    matrix[row][0] = 0;
+                    matrix[0][col] = 0;
+                }
+            }
+        }
+
+        for (int row = 1; row < rowCount; ++row) {
+            for (int col = 1; col < colCount; ++col) {
+                if (matrix[row][0] == 0 || matrix[0][col] == 0) {
+                    matrix[row][col] = 0;
+                }
+            }
+        }
+
+        if (rowFlag) {
+            for (int col = 0; col < colCount; ++col) {
+                matrix[0][col] = 0;
+            }
+        }
+
+        if (colFlag) {
+            for (int row = 0; row < rowCount; ++row) {
+                matrix[row][0] = 0;
+            }
+        }
+    }
+}</code></pre>
+            </div>
+            
+            <!-- C++ Solution -->
+            <div class="tab-content" id="cpp">
+                <pre><code class="language-cpp">class Solution {
+public:
+    void setZeroes(vector<vector<int>>& matrix) {
+        int rowCount = matrix.size(), colCount = matrix[0].size();
+        bool rowFlag = false, colFlag = false;
+
+        for (int col = 0; col < colCount; ++col) {
+            if (matrix[0][col] == 0) {
+                rowFlag = true;
+                break;
+            }
+        }
+
+        for (int row = 0; row < rowCount; ++row) {
+            if (matrix[row][0] == 0) {
+                colFlag = true;
+                break;
+            }
+        }
+
+        for (int row = 1; row < rowCount; ++row) {
+            for (int col = 1; col < colCount; ++col) {
+                if (matrix[row][col] == 0) {
+                    matrix[row][0] = 0;
+                    matrix[0][col] = 0;
+                }
+            }
+        }
+
+        for (int row = 1; row < rowCount; ++row) {
+            for (int col = 1; col < colCount; ++col) {
+                if (matrix[row][0] == 0 || matrix[0][col] == 0) {
+                    matrix[row][col] = 0;
+                }
+            }
+        }
+
+        if (rowFlag) {
+            for (int col = 0; col < colCount; ++col) {
+                matrix[0][col] = 0;
+            }
+        }
+
+        if (colFlag) {
+            for (int row = 0; row < rowCount; ++row) {
+                matrix[row][0] = 0;
+            }
+        }
+    }
+};</code></pre>
+            </div>
+            
+            <!-- JavaScript Solution -->
+            <div class="tab-content" id="javascript">
+                <pre><code class="language-javascript">/**
+ * @param {number[][]} matrix
+ * @return {void} Do not return anything, modify matrix in-place instead.
+ */
+var setZeroes = function(matrix) {
+    const rowCount = matrix.length;
+    const colCount = matrix[0].length;
+    let rowFlag = false;
+    let colFlag = false;
+
+    for (let col = 0; col < colCount; ++col) {
+        if (matrix[0][col] === 0) {
+            rowFlag = true;
+            break;
+        }
+    }
+
+    for (let row = 0; row < rowCount; ++row) {
+        if (matrix[row][0] === 0) {
+            colFlag = true;
+            break;
+        }
+    }
+
+    for (let row = 1; row < rowCount; ++row) {
+        for (let col = 1; col < colCount; ++col) {
+            if (matrix[row][col] === 0) {
+                matrix[row][0] = 0;
+                matrix[0][col] = 0;
+            }
+        }
+    }
+
+    for (let row = 1; row < rowCount; ++row) {
+        for (let col = 1; col < colCount; ++col) {
+            if (matrix[row][0] === 0 || matrix[0][col] === 0) {
+                matrix[row][col] = 0;
+            }
+        }
+    }
+
+    if (rowFlag) {
+        for (let col = 0; col < colCount; ++col) {
+            matrix[0][col] = 0;
+        }
+    }
+
+    if (colFlag) {
+        for (let row = 0; row < rowCount; ++row) {
+            matrix[row][0] = 0;
+        }
+    }
+};</code></pre>
+            </div>
+            
+            <!-- TypeScript Solution -->
+            <div class="tab-content" id="typescript">
+                <pre><code class="language-typescript">/**
+ * Do not return anything, modify matrix in-place instead.
+ */
+function setZeroes(matrix: number[][]): void {
+    const rowCount: number = matrix.length;
+    const colCount: number = matrix[0].length;
+    let rowFlag: boolean = false;
+    let colFlag: boolean = false;
+
+    // Check if the first row has any zeros
+    for (let col = 0; col < colCount; ++col) {
+        if (matrix[0][col] === 0) {
+            rowFlag = true;
+            break;
+        }
+    }
+
+    // Check if the first column has any zeros
+    for (let row = 0; row < rowCount; ++row) {
+        if (matrix[row][0] === 0) {
+            colFlag = true;
+            break;
+        }
+    }
+
+    // Use first row and column as markers
+    for (let row = 1; row < rowCount; ++row) {
+        for (let col = 1; col < colCount; ++col) {
+            if (matrix[row][col] === 0) {
+                matrix[row][0] = 0;
+                matrix[0][col] = 0;
+            }
+        }
+    }
+
+    // Set matrix cells to zero based on markers
+    for (let row = 1; row < rowCount; ++row) {
+        for (let col = 1; col < colCount; ++col) {
+            if (matrix[row][0] === 0 || matrix[0][col] === 0) {
+                matrix[row][col] = 0;
+            }
+        }
+    }
+
+    // Set first row to zero if needed
+    if (rowFlag) {
+        for (let col = 0; col < colCount; ++col) {
+            matrix[0][col] = 0;
+        }
+    }
+
+    // Set first column to zero if needed
+    if (colFlag) {
+        for (let row = 0; row < rowCount; ++row) {
+            matrix[row][0] = 0;
+        }
+    }
+}</code></pre>
+            </div>
+            
+            <!-- Python Solution -->
+            <div class="tab-content" id="python">
+                <pre><code class="language-python">class Solution(object):
+    def setZeroes(self, matrix):
+        """
+        :type matrix: List[List[int]]
+        :rtype: None. Do not return anything, modify matrix in-place instead.
+        """
+        rowCount = len(matrix)
+        colCount = len(matrix[0])
+        rowFlag = False
+        colFlag = False
+
+        # Check if the first row has any zeros
+        for col in range(colCount):
+            if matrix[0][col] == 0:
+                rowFlag = True
+                break
+
+        # Check if the first column has any zeros
+        for row in range(rowCount):
+            if matrix[row][0] == 0:
+                colFlag = True
+                break
+
+        # Use first row and column as markers
+        for row in range(1, rowCount):
+            for col in range(1, colCount):
+                if matrix[row][col] == 0:
+                    matrix[row][0] = 0
+                    matrix[0][col] = 0
+
+        # Set elements to 0 based on markers
+        for row in range(1, rowCount):
+            for col in range(1, colCount):
+                if matrix[row][0] == 0 or matrix[0][col] == 0:
+                    matrix[row][col] = 0
+
+        # Zero the first row if needed
+        if rowFlag:
+            for col in range(colCount):
+                matrix[0][col] = 0
+
+        # Zero the first column if needed
+        if colFlag:
+            for row in range(rowCount):
+                matrix[row][0] = 0</code></pre>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

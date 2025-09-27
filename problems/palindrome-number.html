@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palindrome Number</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo-container">
+            <img src="../assets/logo.png" alt="Logo" class="logo-img">
+        </div>
+        <nav class="nav-links">
+            <a href="../homepage.html">HOME</a>
+            <a href="../list.html">LIST</a>
+            <a href="../statistics.html" class="active">STATISTICS</a>
+            <a href="#">CONTACT US</a>
+        </nav>
+    </header>
+
+    <main class="container problem-container">
+        <div class="problem-header">
+            <h1 class="problem-title">9. Palindrome Number</h1>
+            <span class="tag level-tag easy">Easy</span>
+        </div>
+        <span class="completed-date">Completed: February 8, 2025</span>
+        
+        <div class="tags-container" style="margin-bottom: 20px;">
+            <span class="tag topic-tag">Math</span>
+        </div>
+        
+        <div class="description-box">
+            <p>Given an integer x, return true if x is a palindrome, and false otherwise.</p>
+            
+            <h3>Constraints:</h3>
+            <ul>
+                <li>-2<sup>31</sup> <= x <= 2<sup>31</sup> - 1</li>
+            </ul>
+        </div>
+        
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-button active" data-tab="java">Java</button>
+            </div>
+            
+            <div class="tab-content active" id="java">
+                <pre><code class="language-java">class Solution {
+    public boolean isPalindrome(int x) {
+        if (x < 0 || x > 0 && x % 10 == 0){
+            //return false as x is not a palindrome  
+            return false;
+        }
+
+        int y = 0;
+        for (; y < x; x/=10){
+            y = y * 10 + x % 10;
+        }
+
+        //return true, as x is a palindrome
+        return x == y || x == y / 10;
+    }
+}</code></pre>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

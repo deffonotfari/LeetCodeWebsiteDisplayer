@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integer to Roman</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo-container">
+            <img src="../assets/logo.png" alt="Logo" class="logo-img">
+        </div>
+        <nav class="nav-links">
+            <a href="../homepage.html">HOME</a>
+            <a href="../list.html">LIST</a>
+            <a href="../statistics.html" class="active">STATISTICS</a>
+            <a href="#">CONTACT US</a>
+        </nav>
+    </header>
+
+    <main class="container problem-container">
+        <div class="problem-header">
+            <h1 class="problem-title">12. Integer to Roman</h1>
+            <span class="tag level-tag medium">Medium</span>
+        </div>
+        <span class="completed-date">Completed: April 29, 2025</span>
+        
+        <div class="tags-container" style="margin-bottom: 20px;">
+            <span class="tag topic-tag">Hash Table</span>
+            <span class="tag topic-tag">Math</span>
+            <span class="tag topic-tag">String</span>
+        </div>
+        
+        <div class="description-box">
+            <p>Roman numerals are represented by seven different symbols: I, V, X, L, C, D and M.</p>
+            
+            <table class="roman-table">
+                <tr>
+                    <th>Symbol</th>
+                    <th>Value</th>
+                </tr>
+                <tr><td>I</td><td>1</td></tr>
+                <tr><td>V</td><td>5</td></tr>
+                <tr><td>X</td><td>10</td></tr>
+                <tr><td>L</td><td>50</td></tr>
+                <tr><td>C</td><td>100</td></tr>
+                <tr><td>D</td><td>500</td></tr>
+                <tr><td>M</td><td>1000</td></tr>
+            </table>
+            
+            <p>Roman numerals are formed by appending the conversions of decimal place values from highest to lowest with the following rules:</p>
+            <ul>
+                <li>If the value doesn't start with 4 or 9, select the symbol of the maximal value that can be subtracted</li>
+                <li>For values starting with 4 or 9, use the subtractive form (e.g., IV for 4, IX for 9)</li>
+                <li>Only powers of 10 (I, X, C, M) can be appended consecutively at most 3 times</li>
+            </ul>
+            
+            <h3>Constraints:</h3>
+            <ul>
+                <li>1 <= num <= 3999</li>
+            </ul>
+        </div>
+        
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-button active" data-tab="java">Java</button>
+            </div>
+            
+            <div class="tab-content active" id="java">
+                <pre><code class="language-java">class Solution {
+    public String intToRoman(int num) {
+        Map<Integer, String> map = new HashMap();
+
+        // Conversions
+        map.put(1, "I");
+        map.put(4, "IV");
+        map.put(5, "V");
+        map.put(9, "IX");
+        map.put(10, "X"); 
+        map.put(40, "XL");
+        map.put(50, "L");
+        map.put(90, "XC");
+        map.put(100, "C");
+        map.put(400, "CD");
+        map.put(500, "D");
+        map.put(900, "CM");
+        map.put(1000, "M");
+
+        int[] sequence = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};
+
+        StringBuffer sb = new StringBuffer();
+
+        for (int i = 0; i < sequence.length; i++) {
+            int base = sequence[i];
+            while (num >= base) {
+                sb.append(map.get(base));
+                num -= base;
+            }
+        }
+        return sb.toString();
+    }
+}</code></pre>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

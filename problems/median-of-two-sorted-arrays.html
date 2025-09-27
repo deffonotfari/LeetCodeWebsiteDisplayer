@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Median of Two Sorted Arrays</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo-container">
+            <img src="../assets/logo.png" alt="Logo" class="logo-img">
+        </div>
+        <nav class="nav-links">
+            <a href="../homepage.html">HOME</a>
+            <a href="../list.html">LIST</a>
+            <a href="../statistics.html" class="active">STATISTICS</a>
+            <a href="#">CONTACT US</a>
+        </nav>
+    </header>
+
+    <main class="container problem-container">
+        <div class="problem-header">
+            <h1 class="problem-title">4. Median of Two Sorted Arrays</h1>
+            <span class="tag level-tag hard">Hard</span>
+        </div>
+        <span class="completed-date">Completed: May 20, 2025</span>
+        
+        <div class="tags-container" style="margin-bottom: 20px;">
+            <span class="tag topic-tag">Array</span>
+            <span class="tag topic-tag">Binary Search</span>
+            <span class="tag topic-tag">Divide and Conquer</span>
+        </div>
+        
+        <div class="description-box">
+            <p>Given two sorted arrays nums1 and nums2 of size m and n respectively, return the median of the two sorted arrays.</p>
+            <p>The overall run time complexity should be O(log (m+n)).</p>
+            
+            <h3>Constraints:</h3>
+            <ul>
+                <li>nums1.length == m</li>
+                <li>nums2.length == n</li>
+                <li>0 <= m <= 1000</li>
+                <li>0 <= n <= 1000</li>
+                <li>1 <= m + n <= 2000</li>
+                <li>-10<sup>6</sup> <= nums1[i], nums2[i] <= 10<sup>6</sup></li>
+            </ul>
+        </div>
+        
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-button active" data-tab="java">Java</button>
+            </div>
+            
+            <div class="tab-content active" id="java">
+                <pre><code class="language-java">class Solution {
+    public double findMedianSortedArrays(int[] nums1, int[] nums2) {
+        if (nums1.length > nums2.length)
+            return findMedianSortedArrays(nums2, nums1);
+
+        int left = 0;
+        int right = nums1.length;
+
+        while (left <= right) {
+            final int partition1 = (left + right) / 2;
+            final int partition2 = (nums1.length + nums2.length + 1) / 2 - partition1;
+            final int maxLeft1 = partition1 == 0 ? Integer.MIN_VALUE : nums1[partition1 - 1];
+            final int maxLeft2 = partition2 == 0 ? Integer.MIN_VALUE : nums2[partition2 - 1];
+            final int minRight1 = partition1 == nums1.length ? Integer.MAX_VALUE : nums1[partition1];
+            final int minRight2 = partition2 == nums2.length ? Integer.MAX_VALUE : nums2[partition2];
+
+            if (maxLeft1 <= minRight2 && maxLeft2 <= minRight1)
+                return (nums1.length + nums2.length) % 2 == 0
+                    ? (Math.max(maxLeft1, maxLeft2) + Math.min(minRight1, minRight2)) * 0.5
+                    : Math.max(maxLeft1, maxLeft2);
+            else if (maxLeft1 > minRight2)
+                right = partition1 - 1;
+            else
+                left = partition1 + 1;
+        }
+
+        throw new IllegalArgumentException();
+    }
+}</code></pre>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String to Integer (atoi)</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo-container">
+            <img src="../assets/logo.png" alt="Logo" class="logo-img">
+        </div>
+        <nav class="nav-links">
+            <a href="../homepage.html">HOME</a>
+            <a href="../list.html">LIST</a>
+            <a href="../statistics.html" class="active">STATISTICS</a>
+            <a href="#">CONTACT US</a>
+        </nav>
+    </header>
+
+    <main class="container problem-container">
+        <div class="problem-header">
+            <h1 class="problem-title">8. String to Integer (atoi)</h1>
+            <span class="tag level-tag medium">Medium</span>
+        </div>
+        <span class="completed-date">Completed: May 13, 2025</span>
+        
+        <div class="tags-container" style="margin-bottom: 20px;">
+            <span class="tag topic-tag">String</span>
+        </div>
+        
+        <div class="description-box">
+            <p>Implement the myAtoi(string s) function, which converts a string to a 32-bit signed integer.</p>
+            <p>The algorithm for myAtoi(string s) is as follows:</p>
+            <ol>
+                <li>Whitespace: Ignore any leading whitespace (" ").</li>
+                <li>Signedness: Determine the sign by checking if the next character is '-' or '+', assuming positivity if neither present.</li>
+                <li>Conversion: Read the integer by skipping leading zeros until a non-digit character is encountered or the end of the string is reached. If no digits were read, then the result is 0.</li>
+                <li>Rounding: If the integer is out of the 32-bit signed integer range [-2<sup>31</sup>, 2<sup>31</sup> - 1], then round the integer to remain in the range.</li>
+            </ol>
+            
+            <h3>Constraints:</h3>
+            <ul>
+                <li>0 <= s.length <= 200</li>
+                <li>s consists of English letters (lower-case and upper-case), digits (0-9), ' ', '+', '-', and '.'.</li>
+            </ul>
+        </div>
+        
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-button active" data-tab="java">Java</button>
+                <button class="tab-button" data-tab="javascript">JavaScript</button>
+            </div>
+            
+            <div class="tab-content active" id="java">
+                <pre><code class="language-java">class Solution {
+    public int myAtoi(String s) {
+        int i = 0;
+        int sign = 1;
+        int num = 0;
+        int maxDiv10 = Integer.MAX_VALUE / 10;
+
+        while (i < s.length() && Character.isWhitespace(s.charAt(i))) {
+            i++;
+        }
+
+        if (i < s.length() && s.charAt(i) == '+') {
+            i++;
+        } else if (i < s.length() && s.charAt(i) == '-') {
+            sign = -1;
+            i++;
+        }
+
+        while (i < s.length() && Character.isDigit(s.charAt(i))) {
+            int digit = Character.getNumericValue(s.charAt(i));
+            if (num > maxDiv10 || num == maxDiv10 && digit >= 8)
+                return sign == 1 ? Integer.MAX_VALUE : Integer.MIN_VALUE;
+            num = num * 10 + digit;
+            i++;
+        }
+        return sign * num;    
+    }
+}</code></pre>
+            </div>
+            
+            <div class="tab-content" id="javascript">
+                <pre><code class="language-javascript">var myAtoi = function(s) {
+    let i = 0;
+    let sign = 1;
+    let num = 0;
+    const maxDiv10 = Math.floor(2147483647 / 10);
+
+    while (i < s.length && s[i] === ' ') {
+        i++;
+    }
+
+    if (i < s.length && s[i] === '+') {
+        i++;
+    } else if (i < s.length && s[i] === '-') {
+        sign = -1;
+        i++;
+    }
+
+    while (i < s.length && s[i] >= '0' && s[i] <= '9') {
+        const digit = parseInt(s[i]);
+        if (num > maxDiv10 || (num === maxDiv10 && digit >= 8)) {
+            return sign === 1 ? 2147483647 : -2147483648;
+        }
+        num = num * 10 + digit;
+        i++;
+    }
+    return sign * num;
+};</code></pre>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>
