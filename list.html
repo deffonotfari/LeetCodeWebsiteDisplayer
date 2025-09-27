@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Problem List | LeetCode Solutions</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap" rel="stylesheet">
+    <style>
+        .filter-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .filter-label {
+            font-weight: 500;
+            color: #333;
+        }
+        .filter-select, .sort-select {
+            padding: 8px 12px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            background-color: white;
+            font-family: 'Inter', sans-serif;
+        }
+        .sort-controls {
+            margin-left: auto;
+        }
+        .problem-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .problem-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo-container">
+            <img src="assets/logo.png" alt="Logo" class="logo-img">
+        </div>
+        <nav class="nav-links">
+            <a href="homepage.html">HOME</a>
+            <a href="list.html">LIST</a>
+            <a href="statistics.html">STATISTICS</a>
+            <a href="#">CONTACT US</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 class="title">All Problems</h1>
+
+        <div class="filter-controls">
+            <div class="filter-group">
+                <label for="difficulty-filter" class="filter-label">Difficulty:</label>
+                <select id="difficulty-filter" class="filter-select">
+                    <option value="all">All</option>
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="topic-filter" class="filter-label">Topic:</label>
+                <select id="topic-filter" class="filter-select">
+                    <option value="all">All</option>
+                    <option value="Array">Array</option>
+                    <option value="Hash Table">Hash Table</option>
+                    <option value="Linked List">Linked List</option>
+                    <option value="Math">Math</option>
+                    <option value="String">String</option>
+                    <option value="Binary Search">Binary Search</option>
+                    <option value="Divide and Conquer">Divide and Conquer</option>
+                    <option value="Trie">Trie</option>
+                    <option value="Two Pointers">Two Pointers</option>
+                    <option value="Sorting">Sorting</option>
+                    <option value="Stack">Stack</option>
+                    <option value="Recursion">Recursion</option>
+                    <option value="Concurrency">Concurrency</option>
+                    <option value="Prefix Sum">Prefix Sum</option>
+                    <option value="Matrix">Matrix</option>
+                    <option value="Sliding Window">Sliding Window</option>
+                </select>
+            </div>
+            
+            <div class="sort-controls">
+                <label for="sort-by" class="filter-label">Sort by:</label>
+                <select id="sort-by" class="sort-select">
+                    <option value="number-asc">Problem Number (Ascending)</option>
+                    <option value="number-desc">Problem Number (Descending)</option>
+                    <option value="difficulty-asc">Difficulty (Easy → Hard)</option>
+                    <option value="difficulty-desc">Difficulty (Hard → Easy)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="search" placeholder="Search problems..." class="search-bar">
+        </div>
+        
+        <div class="problems-list" id="problems-container">
+            <!-- Problem cards will be generated dynamically by JavaScript -->
+        </div>
+    </main>
+
+    <script>
+        // Problem data
+        const problems = [
+            {
+                id: 1,
+                name: "Two Sum",
+                link: "problems/two-sum.html",
+                topics: ["Array", "Hash Map"],
+                difficulty: "easy"
+            },
+            {
+                id: 2,
+                name: "Add Two Numbers",
+                link: "problems/add-two-numbers.html",
+                topics: ["Linked List", "Math"],
+                difficulty: "medium"
+            }, 
+            {
+                id: 3,
+                name: "Longest Substring without Repeating Characters",
+                link: "problems/0003-longest-substring-without-reperating-characters.html",
+                topics: ["Hash Table", "String", "Sliding Window"],
+                difficulty: "medium"
+            },
+            {
+                id: 4,
+                name: "Median of Two Sorted Arrays",
+                link: "problems/median-of-two-sorted-arrays.html",
+                topics: ["Array", "Binary Search", "Divide and Conquer"],
+                difficulty: "hard"
+            },
+            {
+                id: 8,
+                name: "String to Integer (atoi)",
+                link: "problems/string-to-integer-atoi.html",
+                topics: ["String"],
+                difficulty: "medium"
+            },
+            {
+                id: 9,
+                name: "Palindrome Number",
+                link: "problems/palindrome-number.html",
+                topics: ["Math"],
+                difficulty: "easy"
+            },
+            {
+                id: 12,
+                name: "Integer to Roman",
+                link: "problems/integer-to-roman.html",
+                topics: ["Hash Table", "Math", "String"],
+                difficulty: "medium"
+            },
+            {
+                id: 13,
+                name: "Roman to Integer",
+                link: "problems/roman-to-integer.html",
+                topics: ["Hash Table", "Math", "String"],
+                difficulty: "easy"
+            },
+            {
+                id: 14,
+                name: "Longest Common Prefix",
+                link: "problems/longest-common-prefix.html",
+                topics: ["String", "Trie"],
+                difficulty: "easy"
+            },
+            {
+                id: 15,
+                name: "3Sum",
+                link: "problems/3sum.html",
+                topics: ["Array", "Two Pointers", "Sorting"],
+                difficulty: "medium"
+            },
+            {
+                id: 20,
+                name: "Valid Parentheses",
+                link: "problems/valid-parentheses.html",
+                topics: ["String", "Stack"],
+                difficulty: "easy"
+            },
+            {
+                id: 21,
+                name: "Merge Two Sorted Lists",
+                link: "problems/merge-two-sorted-lists.html",
+                topics: ["Linked List", "Recursion"],
+                difficulty: "easy"
+            },
+            {
+                id: 66,
+                name: "Plus One",
+                link: "problems/plus-one.html",
+                topics: ["Array", "Math"],
+                difficulty: "easy"
+            },
+            {
+                id: 73,
+                name: "Set Matrix Zeroes",
+                link: "problems/set-matrix-zeroes.html",
+                topics: ["Array", "Hash Table", "Matrix"],
+                difficulty: "medium"
+            },
+            {
+                id: 1114,
+                name: "Print in Order",
+                link: "problems/print-in-order.html",
+                topics: ["Concurrency"],
+                difficulty: "easy"
+            },
+            {
+                id: 1115,
+                name: "Print FooBar Alternately",
+                link: "problems/print-foobar-alternately.html",
+                topics: ["Concurrency"],
+                difficulty: "medium"
+            },
+            {
+                id: 2620,
+                name: "Counter",
+                link: "problems/counter.html",
+                topics: [],
+                difficulty: "easy"
+            },
+            {
+                id: 2667,
+                name: "Hello World Function",
+                link: "problems/hello-world-function.html",
+                topics: [],
+                difficulty: "easy"
+            },
+            {
+                id: 3068,
+                name: "Find Maximum Tree Node Sum",
+                link: "problems/maximum-tree-node-sum.html",
+                topics: ["Array", "Dynamic Programming", "Greedy", "Bit Manipulation", "Tree", "Sorting"],
+                difficulty: "hard"
+            },
+            {
+                id: 3355,
+                name: "Zero Array Transformation I",
+                link: "problems/zero-array-transformation.html",
+                topics: ["Array", "Prefix Sum"],
+                difficulty: "medium"
+            },
+            {
+                id: 3362,
+                name: "Zero Array Transformation III",
+                link: "problems/3362ZeroArrayTransformationIII.html",
+                topics: ["Array", "Greedy", "Sorting", "Heap (Priority Queue)","Prefix Sum"],
+                difficulty: "medium"
+            }
+        ];
+
+        // Difficulty order for sorting
+        const difficultyOrder = { easy: 1, medium: 2, hard: 3 };
+
+        // Render problem cards
+        function renderProblems(filteredProblems) {
+            const container = document.getElementById('problems-container');
+            container.innerHTML = '';
+            
+            filteredProblems.forEach(problem => {
+                const card = document.createElement('a');
+                card.href = problem.link;
+                card.className = 'problem-card';
+                
+                const title = document.createElement('h3');
+                title.textContent = `${problem.id}. ${problem.name}`;
+                card.appendChild(title);
+                
+                const tagsContainer = document.createElement('div');
+                tagsContainer.className = 'tags-container';
+                
+                // Add topic tags
+                problem.topics.forEach(topic => {
+                    const tag = document.createElement('span');
+                    tag.className = 'tag topic-tag';
+                    tag.textContent = topic;
+                    tagsContainer.appendChild(tag);
+                });
+                
+                // Add difficulty tag
+                const difficultyTag = document.createElement('span');
+                difficultyTag.className = `tag level-tag ${problem.difficulty}`;
+                difficultyTag.textContent = problem.difficulty.charAt(0).toUpperCase() + problem.difficulty.slice(1);
+                tagsContainer.appendChild(difficultyTag);
+                
+                card.appendChild(tagsContainer);
+                container.appendChild(card);
+            });
+        }
+
+        // Filter and sort problems
+        function filterAndSortProblems() {
+            const difficultyFilter = document.getElementById('difficulty-filter').value;
+            const topicFilter = document.getElementById('topic-filter').value;
+            const sortBy = document.getElementById('sort-by').value;
+            
+            let filteredProblems = [...problems];
+            
+            // Apply difficulty filter
+            if (difficultyFilter !== 'all') {
+                filteredProblems = filteredProblems.filter(problem => problem.difficulty === difficultyFilter);
+            }
+            
+            // Apply topic filter
+            if (topicFilter !== 'all') {
+                filteredProblems = filteredProblems.filter(problem => 
+                    problem.topics.includes(topicFilter)
+                );
+            }
+            
+            // Apply sorting
+            filteredProblems.sort((a, b) => {
+                if (sortBy === 'number-asc') return a.id - b.id;
+                if (sortBy === 'number-desc') return b.id - a.id;
+                if (sortBy === 'difficulty-asc') return difficultyOrder[a.difficulty] - difficultyOrder[b.difficulty];
+                if (sortBy === 'difficulty-desc') return difficultyOrder[b.difficulty] - difficultyOrder[a.difficulty];
+                return 0;
+            });
+            
+            renderProblems(filteredProblems);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initial render
+            filterAndSortProblems();
+            
+            // Add event listeners for filters and sorting
+            document.getElementById('difficulty-filter').addEventListener('change', filterAndSortProblems);
+            document.getElementById('topic-filter').addEventListener('change', filterAndSortProblems);
+            document.getElementById('sort-by').addEventListener('change', filterAndSortProblems);
+            
+            // Search functionality
+            const searchInput = document.getElementById('search');
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    const searchTerm = this.value.toLowerCase().trim();
+                    const cards = document.querySelectorAll('.problem-card');
+                    
+                    cards.forEach(card => {
+                        const text = card.textContent.toLowerCase();
+                        card.style.display = text.includes(searchTerm) ? '' : 'none';
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "languages": {
+    "Java": 18,
+    "JavaScript": 6,
+    "Python": 4,
+    "TypeScript": 3,
+    "Cpp": 1
+  },
+  "topics": {
+    "Array": 8,
+    "Two Pointers": 1,
+    "Sorting": 2,
+    "Linked List": 2,
+    "Math": 4,
+    "Recursion": 2,
+    "Hash Table": 5,
+    "String": 6,
+    "Trie": 1,
+    "Binary Search": 1,
+    "Divide and Conquer": 1,
+    "Hash Map": 2,
+    "Stack": 1,
+    "Concurrency": 2,
+    "Prefix Sum": 2,
+    "Greedy": 1,
+    "Heap (Priority Queue)": 1,
+    "Matrix": 1, 
+    "Dynamic Problem": 1,
+    "Graph": 1,
+    "Memoisation": 1
+  },
+  "levels": {
+    "Easy": 10,
+    "Medium": 8,
+    "Hard": 2
+  }
+}

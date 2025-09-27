@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/stats.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/stats.js" defer></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo-container">
+            <img src="assets/logo.png" alt="Logo" class="logo-img">
+        </div>
+        <nav class="nav-links">
+            <a href="homepage.html">HOME</a>
+            <a href="list.html">LIST</a>
+            <a href="statistics.html">STATISTICS</a>
+            <a href="#">CONTACT US</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 class="title">Solution Statistics</h1>
+    
+        <div class="tabs">
+            <button class="tab-button active" data-target="language-tab">Language Distribution</button>
+            <button class="tab-button" data-target="topic-tab">Topic Frequency</button>
+        </div>
+    
+        <div class="stats-container">
+            <div class="chart-container tab-content active" id="language-tab">
+                <h2>Language Distribution</h2>
+                <canvas id="languageChart"></canvas>
+            </div>
+    
+            <div class="chart-container tab-content" id="topic-tab">
+                <h2>Topic Frequency</h2>
+                <canvas id="topicChart"></canvas>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

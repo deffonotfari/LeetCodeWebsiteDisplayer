@@ -1,0 +1,60 @@
+/* Chart Styles */
+.chart-container {
+    background: transparent;
+    width: 80%;
+    margin: 0 auto;
+    min-height: 500px; 
+    display: none;
+}
+
+.chart-container.active {
+    display: block; /* Show active tab */
+}
+
+.chart-container canvas {
+    width: 100% !important;
+    height: auto !important;
+    max-height: 400px !important; 
+    min-height: 400px;
+}
+
+/* Legend Positioning */
+.chartjs-legend {
+    width: 100%;
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* Tab Styles */
+.tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 30px 0;
+}
+
+.tab-button {
+    background: #ecf0f1;
+    border: none;
+    padding: 10px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.tab-button.active {
+    background: #3498db;
+    color: white;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .chart-container {
+        width: 90%;
+    }
+    
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+}
